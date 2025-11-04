@@ -1,7 +1,12 @@
 import argparse
 import os
 import utils
-from pyconcorde.concorde.tsp import TSPSolver
+try:
+    from pyconcorde.concorde.tsp import TSPSolver
+    PYCONCORDE_AVAILABLE = True
+except ImportError:
+    PYCONCORDE_AVAILABLE = False
+    print("Warning: pyconcorde is not installed. Optimal TSP solving will not be available.")
 from data.data_generator import generate_tsp, generate_ctsp
 
 def list_of_ints(arg):

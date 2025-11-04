@@ -4,14 +4,30 @@ import time
 import csv
 from utils import get_data_path, append_csv_file
 from data.data_generator import calculate_length
-from langchain.prompts import PromptTemplate, ChatPromptTemplate, HumanMessagePromptTemplate
-from langchain.schema.messages import SystemMessage
-from langchain.chat_models import ChatOpenAI
-from langchain.chains import LLMChain
-from langchain.callbacks import get_openai_callback
+try:
+    # Try new import path first (langchain >= 1.0.0)
+    from langchain_core.prompts import PromptTemplate, ChatPromptTemplate, HumanMessagePromptTemplate
+    from langchain_core.messages import SystemMessage
+except ImportError:
+    # Fall back to old import path
+    from langchain.prompts import PromptTemplate, ChatPromptTemplate, HumanMessagePromptTemplate
+    from langchain.schema.messages import SystemMessage
+try:
+    # Try new import path first (langchain >= 0.1.0)
+    from langchain_openai import ChatOpenAI
+except ImportError:
+    # Fall back to old import path
+    from langchain.chat_models import ChatOpenAI
+try:
+    # LLMChain moved to langchain_classic in langchain 1.0
+    from langchain_classic.chains import LLMChain
+except ImportError:
+    from langchain.chains import LLMChain
+try:
+    from langchain_community.callbacks import get_openai_callback
+except ImportError:
+    from langchain.callbacks import get_openai_callback
 from datetime import datetime
-from langchain.agents import AgentExecutor
-from langchain.agents.openai_functions_agent.base import OpenAIFunctionsAgent
 from statistics import mean 
 
 

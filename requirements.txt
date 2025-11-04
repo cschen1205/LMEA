@@ -1,8 +1,22 @@
-pandas
-tsplib95
-pyCombinatorial
-langchain
-wandb
-optuna
-tqdm
-openai
+# Core dependencies
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# TSP and optimization
+tsplib95>=0.7.1
+pyCombinatorial>=1.1.8
+networkx>=3.0
+
+# LLM and langchain (compatible with legacy imports)
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-community>=0.0.20
+openai>=1.0.0
+
+# Experiment tracking and optimization
+wandb>=0.15.0
+optuna>=3.0.0
+
+# Utils
+tqdm>=4.65.0
